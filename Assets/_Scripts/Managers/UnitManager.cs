@@ -602,57 +602,13 @@ public class UnitManager : MonoBehaviour
             unit.Target = null;
         }
     }
-    /*public void FillMovementQueue()
-    {
-        var sortedRemainingUnits = _remainingUnits.OrderBy(n=>n.moveRange).ToList();
-        foreach(BaseUnit unit in sortedRemainingUnits)
-        {
-            int tempMoveRange = unit.moveRange;
-            while(tempMoveRange > 0)
-            {
-                _movementQueue.Enqueue(unit, tempMoveRange);
-                tempMoveRange--;
-            }
-        }
-    }*/
-
-    /*public BaseUnit FindClosestTarget(BaseUnit unit)
-    {
-        BaseUnit target = null;
-        var shortestDistance = float.MaxValue;
-        if(unit.Faction == Faction.Enemy)
-        {
-            foreach(BaseHero hero in _remainingHeroes)
-            {
-                var distance = Vector2.Distance(unit.OccupiedTile.transform.position, hero.OccupiedTile.transform.position);
-                if(target == null || distance < shortestDistance)
-                {
-                    target = hero;
-                    shortestDistance = distance;
-                }
-            }
-        }
-        return target;
-    }*/
 
     public void SetEnemyMovement()
     {
         foreach(BaseUnit enemy in _remainingEnemies)
         {
-            //BaseHero target = (BaseHero)FindClosestTarget(enemy);
             Tile closestTileToTarget = GridManager.Instance.GetEnemyPath(enemy, _remainingHeroes);
             ReachableTiles = GridManager.Instance.GetReachableTiles(enemy, enemy.moveRange);
-            /*float closestDistance = Vector2.Distance(enemy.OccupiedTile.transform.position, target.OccupiedTile.transform.position);
-            ReachableTiles = GridManager.Instance.GetReachableTiles(enemy, enemy.moveRange);
-            foreach(Tile tile in ReachableTiles)
-            {
-                var distance = Vector2.Distance(tile.transform.position, target.OccupiedTile.transform.position);
-                if(distance < closestDistance)
-                {
-                    closestTileToTarget = tile;
-                    closestDistance = distance;
-                }
-            }*/
             enemy.SetDestination(closestTileToTarget);
         }
     }
@@ -678,6 +634,7 @@ public class UnitManager : MonoBehaviour
                     }
                 }
             }
+            GridManager.Instance.ShowUnitDest(unit, false);
         }
         SetSelectedHero(null);
     }

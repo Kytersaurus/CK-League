@@ -78,26 +78,6 @@ public class BaseUnit : MonoBehaviour
     public void Attack(BaseUnit defendingUnit)
     {
         defendingUnit.TakeDamage(AttackPower);
-        /*float counterAttackChance = 0.5f;
-        if(defendingUnit.Action == AttackPhaseAction.Attack)
-        {
-            if(AttackSpeed >= defendingUnit.AttackSpeed)
-            {
-                defendingUnit.TakeDamage(AttackPower);
-                if(defendingUnit.Alive && UnitManager.Instance.InAttackRange(defendingUnit, this) && Random.value < counterAttackChance)
-                {
-                    this.TakeDamage(defendingUnit.AttackPower);
-                }
-            }
-            else
-            {
-                this.TakeDamage(defendingUnit.AttackPower);
-                if(this.Alive && UnitManager.Instance.InAttackRange(this, defendingUnit) && Random.value < counterAttackChance)
-                {
-                    defendingUnit.TakeDamage(AttackPower);
-                }
-            }
-        }*/
     }
 
     public void HealHealth (int healAmount)
@@ -122,7 +102,6 @@ public class BaseUnit : MonoBehaviour
     {
         Target = targetUnit;
         OnUnitAction?.Invoke();
-        //UnitManager.Instance.DeselectHero();
     }
     
     public void SetDestination(Tile tile)
@@ -132,10 +111,6 @@ public class BaseUnit : MonoBehaviour
         Path.Clear();
         ConstructPath(tile);
         OnUnitAction?.Invoke();
-        /*if(UnitManager.Instance.SelectedHero != null)
-        {
-            UnitManager.Instance.DeselectHero();
-        }*/
     }
 
     public void ConstructPath(Tile destination)
