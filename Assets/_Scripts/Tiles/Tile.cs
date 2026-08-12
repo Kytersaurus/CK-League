@@ -260,6 +260,5 @@ public class Tile : MonoBehaviour
         OccupiedUnit = unit;
         unit.OccupiedTile = this;
         unit.Position = unit.OccupiedTile.GridPos;
-        GridManager.Instance.ShowUnitDest(unit, false);
     }
 }
