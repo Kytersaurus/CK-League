@@ -39,7 +39,8 @@ public class Tile : MonoBehaviour
     public TileType TileType => _tileType;
     public TileVariant TileVariant => _tileVariant;
     public BaseUnit OccupiedUnit;
-    public bool Walkable => OccupiedUnit == null && _isWalkable == true && Objective.activeSelf == false;
+    public bool Walkable => OccupiedUnit == null && _isWalkable == true;
+    // && Objective.activeSelf == false;
     public int MoveCost => _movementCost;
     public bool IsOffset {get; private set;}
     public virtual void Init(int x, int y)
@@ -101,7 +102,7 @@ public class Tile : MonoBehaviour
             {
                 highlightSelect.SetActive(true);
             }
-            else if (UnitManager.Instance.SelectedHero != null && Walkable && UnitManager.Instance.ReachableTiles.Contains(this))
+            else if (UnitManager.Instance.SelectedHero != null && Walkable && UnitManager.Instance.ReachableTiles.Contains(this) && Objective.activeSelf == false)
             {
                 highlightSelect.SetActive(true);
             }
@@ -208,7 +209,7 @@ public class Tile : MonoBehaviour
                 UnitManager.Instance.SetSelectedHero((BaseHero)OccupiedUnit);
                 //UnitManager.Instance.SelectedHero.OccupiedTile.highlightSelect.SetActive(true);
             }
-            else if(UnitManager.Instance.SelectedHero != null && OccupiedUnit == null && UnitManager.Instance.ReachableTiles.Contains(this))
+            else if(UnitManager.Instance.SelectedHero != null && OccupiedUnit == null && UnitManager.Instance.ReachableTiles.Contains(this) && Objective.activeSelf == false)
             {
                 UnitManager.Instance.SelectedHero.hasMoved = true;
                 GridManager.Instance.ShowUnitDest(UnitManager.Instance.SelectedHero, false);
