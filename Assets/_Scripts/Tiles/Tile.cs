@@ -214,10 +214,10 @@ public class Tile : MonoBehaviour
                 GridManager.Instance.ShowUnitDest(UnitManager.Instance.SelectedHero, false);
                 UnitManager.Instance.SelectedHero.SetDestination(this);
                 //UnitManager.Instance.SelectedHero.ConstructPath(this);
-                if (UnitManager.Instance.AllMovementsSelected())
+                /*if (UnitManager.Instance.AllMovementsSelected())
                 {
                     EndTurnButton.Instance.ActivateEndTurnButton();
-                }
+                }*/
             }
         }
         //Attack Phase

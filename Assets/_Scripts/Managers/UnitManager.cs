@@ -678,6 +678,7 @@ public class UnitManager : MonoBehaviour
                     }
                 }
             }
+            GridManager.Instance.ShowUnitDest(unit, false);
         }
         SetSelectedHero(null);
     }
