@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using System.IO;
-using Clrain.Collections;
-using UnityEngine.UI; //priority queue script
+using Clrain.Collections;//priority queue script from internet
 
 [System.Serializable]
 public class TileEntry

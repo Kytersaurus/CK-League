@@ -6,7 +6,10 @@ using System.Runtime.CompilerServices;
 using System.Linq;
 
 using UnityEngine;
-
+/*
+    NOTICE
+    This Script is obtained from https://github.com/jinhyeonseo01/PriorityQueue-for-Unity and used by us as unity does not support the priority queue class in the official and current C# .NET Library for some reason.
+*/
 namespace Clrain.Collections
 {
     // .Net Core c# 10 컬렉션을 불러와서 문법 다운그레이션 컨버팅

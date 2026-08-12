@@ -39,8 +39,6 @@ public class UnitManager : MonoBehaviour
     {
         Instance = this;
         _allUnitPrefabs = Resources.LoadAll<ScriptableUnit>("Units").ToList();
-        // _units = Resources.LoadAll<ScriptableUnit>("Units").ToList();
-        // _heroes = _units.Where(u=>u.Faction == Faction.Hero).ToList();
     }
 
     private void OnEnable()
@@ -305,14 +303,7 @@ public class UnitManager : MonoBehaviour
             var attackBarScript = _attackBar.GetComponent<AttackToolBarScript>();
             attackBarScript.Refresh();
         }   
-        /*if (GameManager.Instance.State == GameState.MovementPhase)
-        {
-            ReachableTiles = GridManager.Instance.GetReachableTiles(SelectedHero.OccupiedTile, SelectedHero.moveRange);    
-            foreach (Tile tile in ReachableTiles)
-            {
-                tile.highlight.SetActive(true);
-            }    
-        }*/
+       
         
         if(GameManager.Instance.State == GameState.MovementPhase)
         {
@@ -650,11 +641,6 @@ public class UnitManager : MonoBehaviour
         }
         return true;
     }
-
-    /*private T GetUnit<T>(Faction faction) where T : BaseUnit
-    {
-        return (T)_units.Where(u=>u.Faction == faction).OrderBy(o=>Random.value).First().UnitPrefab;
-    }*/
     public List<BaseUnit> GetRemainingHeroes()
     {
         return _remainingHeroes;
@@ -720,7 +706,7 @@ public class UnitManager : MonoBehaviour
     {
         GameManager.Instance.EnemyDifficulty = i;
     }
-    public void HideUnwantedBehaviour()
+    public void SetHighlightsInactive()
     {
         foreach(BaseUnit unit in _remainingUnits)
         {

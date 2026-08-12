@@ -15,7 +15,6 @@ public class TutorialManager : MonoBehaviour
         _targetTut = false;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (!_setup)

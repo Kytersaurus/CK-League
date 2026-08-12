@@ -18,7 +18,6 @@ public class LevelEditor : MonoBehaviour
         EditingMode = true;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (GUIUtility.keyboardControl != 0)
